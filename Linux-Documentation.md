@@ -1,6 +1,9 @@
 # Welcome to the Devops wiki!
 
-ls
+The ls command in Linux is used to list files and directories.
+
+[ls](ls: Lists files and directories in the current directory.)
+
 which ls
 echo $PATH
 ls /etc/
@@ -74,6 +77,49 @@ more -d devops.txt
 # if any files which starts with '.' are called hidden files
 mkdir .myignorefiles
 
+# CD:
+### Absolute Path:
 
+To navigate to an absolute path, provide the full path from the root directory.
 
+`cd /path/to/directory`
+### Relative Path:
+
+To navigate to a directory relative to your current location, specify the relative path.
+
+`cd relative/path`
+### Parent Directory (..):
+
+To move up one level to the parent directory, use ...
+
+`cd ..`
+### Home Directory (~):
+
+To navigate to your home directory, you can use the ~ (tilde) symbol.
+
+`cd ~`
+### Previous Directory (-):
+
+To switch back to the previous directory you were in, use -.
+
+`cd -`
+### Using Tab Completion:
+
+You can type the initial part of a directory or file name and press the Tab key to automatically complete the name. This is particularly useful for avoiding typos and navigating quickly.
+### Multiple Directories:
+
+You can navigate through multiple directories at once by separating them with slashes.
+
+`cd dir1/dir2/dir3`
+### Creating and Navigating into a Directory:
+
+You can use the mkdir command to create a directory and then immediately navigate into it.
+
+`mkdir new_directory && cd new_directory`
+### Navigating to the Previous Directory (cd -):
+
+If you want to toggle between two directories, you can use cd - to switch between the current and previous directories.
+### Autojump:
+
+Some systems have tools like autojump installed, which allows you to jump to frequently used directories with just a few characters. You need to install and set up autojump for this functionality.
 
