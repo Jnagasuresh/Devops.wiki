@@ -1,3 +1,5 @@
+# Kubernetes highlevel flow:
+
 1. Manifest file -> Kubectl
 1. Kubectl -> API Server
 1. ApiServer -> ETCD database
