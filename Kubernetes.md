@@ -1,13 +1,13 @@
-* 1. Manifest file -> Kubectl
-* 2. Kubectl -> API Server
-* 3. ApiServer -> ETCD database
-* 4. ETCD database -> API Server
-* 5. API Server -> Schedular
-* 6. Schedular -> Alogrithms to find the right nodes
-* 7. Schedular -> API Server
-* 8. ApiServer -> Kubelet
-* 9.Kubelet -> CRT (Container Runtime, docker, podman, rkt...)
-* 10. Docker run
-* 11. Kublet will create POD
-* 12. Kubelet -> API Server
-* 13. Api Server -> ETCD
+1. Manifest file -> Kubectl
+1. Kubectl -> API Server
+1. ApiServer -> ETCD database
+1. ETCD database -> API Server
+1. API Server -> Schedular
+1. Schedular -> Alogrithms to find the right nodes
+1. Schedular -> API Server
+1. ApiServer -> Kubelet
+1. Kubelet -> CRT (Container Runtime, docker, podman, rkt...)
+1. Docker run
+1. Kublet will create POD
+1. Kubelet -> API Server
+1. Api Server -> ETCD
