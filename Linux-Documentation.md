@@ -123,3 +123,24 @@ If you want to toggle between two directories, you can use cd - to switch betwee
 
 Some systems have tools like autojump installed, which allows you to jump to frequently used directories with just a few characters. You need to install and set up autojump for this functionality.
 
+# Link
+## Hardlink
+* A hard link is essentially an additional reference (directory entry) to an existing inode on the disk.
+* All hard links to a file share the same inode and the same data blocks on the disk.
+* Removing any link (including the original) doesn't affect the others as long as there's at least one remaining link.
+
+`ln existing_file hard_link`
+### Example Use Case:
+
+* Saving disk space: Creating hard links for files with identical content. The files will share the same data blocks, saving storage space.
+
+## Symbolic Link (Soft Link):
+* A symbolic link is a separate file that contains a reference to the target file's path.
+* Symbolic links can span different file systems and even point to non-existent targets.
+* If the target file is removed or renamed, the symbolic link becomes broken.
+
+`ln -s target_file symbolic_link`
+
+### Example Use Case:
+
+* Creating shortcuts: Symbolic links are often used to create convenient shortcuts to files or directories. They provide a level of indirection, allowing you to reference files through a different name or location.
