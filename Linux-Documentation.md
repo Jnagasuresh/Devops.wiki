@@ -144,3 +144,27 @@ Some systems have tools like autojump installed, which allows you to jump to fre
 ### Example Use Case:
 
 * Creating shortcuts: Symbolic links are often used to create convenient shortcuts to files or directories. They provide a level of indirection, allowing you to reference files through a different name or location.
+
+# WordCount:
+we use wc command to count number of lines, words, characters in the given file
+Syntax:
+ wc filename
+
+# Sort
+
+# Piping
+output of one command to input of another command
+ls -l /etc/ | head
+ls -l /etc? | wc
+
+if we want to run multiple independent sommands in a single line, there are 2 ways
+# first way ==> ;
+# use &&
+cmd1 ; cmd2; cmd3  -- if any commands fails inthe middle then rest of the commands will be executed
+cmd1 && cmd2 && cmd3 -- if any commands fails inthe middle then rest of the commands will not be executed
+
+mkdir dir1; touch dir1/{date,cal}.txt; date > dir1/date.txt; cal > dir1/cal.txt
+
+
+
+
