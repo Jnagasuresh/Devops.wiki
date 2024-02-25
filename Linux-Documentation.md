@@ -165,6 +165,90 @@ cmd1 && cmd2 && cmd3 -- if any commands fails inthe middle then rest of the comm
 
 mkdir dir1; touch dir1/{date,cal}.txt; date > dir1/date.txt; cal > dir1/cal.txt
 
+***
 
+# To compose the tar file from multiple files
+tar -cvf demo.tar test.txt test2.txt test1.txt
+
+# To display the table of contents of tar file
+tar -tvf demo.tar
+
+# To extract the contents of tar file
+tar -xvf demo.tar
+
+# there are multiple compression and decompression algorithms
+#gzip, bzip2
+
+# To compress tar file
+gzip demo.tar
+
+# To uncompress 
+gzip -d demo.tar.gz
+gunzip demo.tar.gz
+
+# grep
+# Globally search a regular expressions and print it 
+# syntax: grep pattern source
+Eg:
+grep 'linux' devops.txt
+grep 'ansible' devops.txt
+# want to search in multiple files
+grep 'linux' devops.txt courses.txt
+# Below command will search 'linux' in all files in present working directory
+# Note: search are casesensitive
+grep 'linux' *
+# To search date by ignoring case
+grep -i 'jenkins' courses.txt
+
+# to search number of occurances in the file
+grep -ic 'linux' courses.txt
+# to get the line numbers, use -in argument
+`grep -in 'linux' courses.txt`
+# To search multiple contents like 'linux', terraform...
+`grep -i -e 'terraform' -e 'linux' courses.txt`
+
+`egrep -i "terraform|linux" courses.txt`
+
+***
+
+# File permissions:
+user/owner u
+group  g
+others  o
+all a
+----
+File directories
+r -> read
+w -> write
+x  -> execute
+o
+
+# to provide execute permissions
+`chmod u+x script.sh`
+# to Execute the file
+./script.sh
+
+Directories:
+  read -> view content of the directories
+  write -> create/delete file in the directories
+  execute -> we can enter into the directores --cd directores
+
+# read =4
+# write =2
+# execute = 1
+
+# to connct machine:
+ssh username@ipaddress or ssh username@hostname
+
+# to Create user, provide permission on machine and provide access on some applicaiton
+apt update -y
+sudo apt update -y
+
+sudo adduser maha
+sudo ls /home/
+sudo vi /etc/ssh/sshd_config
+sudo service ssh restart
+
+usermod -aG docker maha
 
 
