@@ -4,11 +4,20 @@ The ls command in Linux is used to list files and directories.
 
 [ls](ls: Lists files and directories in the current directory.)
 
+This can be done using the echo $PATH command, and you can visually inspect the directories listed to see if there are directories related to apt, yum, or other package managers.
+`echo $PATH`
+
+Which apt
+which yum
+which dns
+
 which ls
-echo $PATH
 ls /etc/
 ls /var/
-
+--------------
+sudo apt update -y 
+or
+sudo yum update -y 
 Esc :wq  -> enter
 ls -t
 ls -l
