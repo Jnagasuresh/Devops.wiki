@@ -126,4 +126,61 @@ View logs since a specific timestamp:
 docker logs --since "2022-01-01T00:00:00" my_container
 `
 
+### Docker Terminology
 
+* Docker
+* Container
+* Image
+* Dockerfile
+* Containerization
+* Registry
+* Docker Engine
+* Docker Daemon
+* Docker Client
+* Volume
+* Network
+* Compose
+* Swarm
+* Kubernetes
+
+### Docker commands Terminology
+
+* docker run: Command used to create and start a new container based on a specified image.
+
+* docker build: Command used to build a Docker image from a Dockerfile.
+
+* docker pull: Command used to download Docker images from a registry (e.g., Docker Hub) to the local machine.
+
+* docker push: Command used to upload Docker images from the local machine to a registry (e.g., Docker Hub).
+
+* docker ps: Command used to list all running containers.
+
+* docker ps -a: Command used to list all containers, including stopped containers.
+
+* docker exec: Command used to execute a command inside a running container.
+
+* docker attach: Command used to attach the terminal to a running container's STDIN, STDOUT, and STDERR.
+
+* docker stop: Command used to stop a running container.
+
+* docker start: Command used to start a stopped container.
+
+* docker restart: Command used to restart a running or stopped container.
+
+* docker rm: Command used to remove one or more stopped containers.
+
+* docker rmi: Command used to remove one or more Docker images.
+
+* docker logs: Command used to view the logs of a running container.
+
+* docker inspect: Command used to display detailed information about a Docker object (container, image, volume, network, etc.).
+
+* docker-compose: Command used to define and run multi-container Docker applications using a YAML file (docker-compose.yml).
+
+* docker network: Command used to manage Docker networks, including creating, listing, inspecting, and removing networks.
+
+* docker volume: Command used to manage Docker volumes, including creating, listing, inspecting, and removing volumes.
+
+* docker service: Command used to manage Docker services in a swarm mode cluster.
+
+* docker swarm: Command used to manage Docker swarm mode, including initializing a swarm, joining nodes to a swarm, and deploying services.
