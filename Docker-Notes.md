@@ -64,3 +64,23 @@ docker container run -it --name ub1 ubuntu
 -----------
 Exit in container will, stop the container and navigate back to host machine
 ctrl+p+q command will make container in running state and navigate back to host machine
+***
+## Logs
+View logs of a specific container:
+`docker logs my_container`
+
+Follow logs of a container in real-time:
+`docker logs -f my_container`
+
+Show last 100 lines of logs from a container:
+`docker logs --tail 100 my_container`
+
+View logs with timestamps:
+`docker logs --timestamps my_container`
+
+View logs since a specific timestamp:
+`
+docker logs --since "2022-01-01T00:00:00" my_container
+`
+
+
