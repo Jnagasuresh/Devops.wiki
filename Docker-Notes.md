@@ -41,6 +41,49 @@ To get information about an docker objects (container, images, network, volume)
 `docker container logs Containerid/Cid`
 
 ***
+
+Copy file from local machine to contaner
+* `docker cp nags.txt 326d4760025e:/`
+* `docker cp /path/to/local/file.txt CONTAINER_ID:/path/in/container/file.txt`
+
+
+Copy file from  contaner to local machine
+* `docker cp  326d4760025e:/nags.txt .`
+* `docker cp CONTAINER_ID:/path/in/container/file.txt /path/to/local/file.txt`
+
+Note: for example, user logged in to continer, it is not possible to copy if he/she wants to copy file from container to host machine, bcz, inside container there is no docker installed
+***
+### There are 2 ways to connect a running container
+1. attach  --attach only works when we are starting the container in -it command
+1. exec
+
+docker run -it --name c1 ubuntu
+docker run -d --name c2 httpd
+
+docker attach c1
+docker exec -it c2 /bin/bash
+
+In Docker, both the docker attach and docker exec commands allow you to interact with a running container. However, they have different functionalities and use cases:
+
+### docker attach:
+
+* This command attaches your terminal's standard input, output, and error (STDIN, STDOUT, STDERR) to a running container.
+* It connects your terminal directly to the main process running inside the container, typically the process that was started when the container was launched.
+* It does not start a new shell session inside the container; instead, it connects to the existing process running in the container.
+* When you detach from the container (e.g., by pressing Ctrl + P followed by Ctrl + Q), the container continues to run in the background.
+* You cannot execute additional commands inside the container using docker attach.
+
+### docker exec:
+
+* This command allows you to execute a command inside a running container without attaching to its main process.
+* It starts a new process inside the container and provides you with its output in your terminal.
+* It does not interfere with the main process running inside the container; it runs concurrently.
+* You can specify the shell to use for executing the command (e.g., /bin/bash), which gives you an interactive shell session inside the container.
+* It's useful for running one-off commands, troubleshooting, debugging, or executing scripts inside a running container without interrupting its main process.
+* When the command executed with docker exec finishes, the container continues to run as before.
+* In summary, docker attach attaches your terminal to the main process of a running container, while docker exec executes a command inside the container without attaching to its main process. Use docker attach when you want to interact directly with the main process of the container, and use docker exec when you need to run commands inside the container without affecting its main process.
+
+***
 docker run -d httpd
 or
 docker container run -d httpd
