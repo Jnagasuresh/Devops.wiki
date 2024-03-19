@@ -22,6 +22,8 @@
 
 Note: in reality, most of the above commands will be helping developers to share containers internally
 
+![docker important commands](https://github.com/Jnagasuresh/Devops/blob/main/docker.png)
+
 ***
 docker image inspect httpd 
 
