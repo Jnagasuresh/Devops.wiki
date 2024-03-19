@@ -22,7 +22,11 @@
 
 Note: in reality, most of the above commands will be helping developers to share containers internally
 
+***
+docker image inspect httpd 
 
+filter the atributes like below command
+`docker image inspect httpd -f '{{.Config.ExposedPorts}}`
 
 `docker ps -a`
 #### above command will list all the containers which are running,stopped and exit state
