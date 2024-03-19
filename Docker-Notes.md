@@ -1,7 +1,29 @@
 
 1) Contaiers are meant to run a specific task or a process, it is not to run another OS.
-   Containers are a process, container are a application
-2)
+   Containers are a processes, container are a application
+2) Containers are Ephirmal, not persistent
+3) Econtainers will have Read only layers except top layer.
+4) Docker images can be creted from docker container using commit command (in real time it is not suggestable)
+   Docker images can be created using docker file (this is ideal case)
+5) Image naming convention
+   Registry/UserId (account)/Image Repository:tag
+   for badged images, Registry is defaulted to docker.io
+6) If we want to re-use the images, images has to push the registries.
+     eg: Docker registry, azure container registry, Google container Registry, Amazon container registry, JFROG registry
+    dcoker.io/accountid/repo.tag
+    gcr.io/pid/repo:tag
+    acr.io/username/repo:tag
+
+7) `docker commit -> create a image from container`
+   `docker export -> creating a tarfile from container`
+   `docker import -> creating a image from tarfile`
+   `docker save -> creating a tarfile from image`
+   `docker load -> loading a image from tarfile`
+
+Note: in reality, most of the above commands will be helping developers to share containers internally
+
+
+
 `docker ps -a`
 #### above command will list all the containers which are running,stopped and exit state
 
