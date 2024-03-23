@@ -212,3 +212,38 @@ docker logs --since "2022-01-01T00:00:00" my_container
 * docker service: Command used to manage Docker services in a swarm mode cluster.
 
 * docker swarm: Command used to manage Docker swarm mode, including initializing a swarm, joining nodes to a swarm, and deploying services.
+---------------
+23rd Mar, 2024:
+
+* To communicate to container, they must be in same network
+* by default container1 in network1 can't communicate in c2 in network2.
+* Every continaer will be part of bridge network by default
+* pass the netwokr explicitly if container shuld part of specific network
+* by default 2 networks can't communicate each other
+* Explictly, 2 network's can be connected.
+
+Host port:
+
+Container port: In what port is using by application in container. --usually this is configured by devops engineer
+
+docker run -d --name httpconf  -p 81:80 httpd
+
+-p represent hp:cp
+-P represent continer port
+Use -p when you want to explicitly specify port mappings between the host and the container.
+Use -P when you want Docker to automatically publish all exposed ports from the container to random ports on the host.
+
+> -p (lowercase):
+
+> The -p option allows you to explicitly specify port mappings between the Docker host and the container.
+> You use -p followed by <host-port>:<container-port> to map a specific port on the host to a port in the container.
+> For example, -p 8080:80 maps port 8080 on the host to port 80 in the container.
+> You can also specify a protocol (e.g., TCP or UDP) with -p (e.g., -p 8080:80/tcp).
+> -P (uppercase):
+
+> The -P option tells Docker to publish all exposed ports from the container to random ports on the host.
+> Docker automatically selects a random available port on the host for each exposed port in the container.
+> You don't need to specify any port mappings explicitly when using -P.
+> For example, if your container exposes ports 80 and 443, using -P will map them to random ports on the host.
+
+docker network create nagsnetwork
