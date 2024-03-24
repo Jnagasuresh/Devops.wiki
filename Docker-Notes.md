@@ -247,3 +247,12 @@ Use -P when you want Docker to automatically publish all exposed ports from the 
 > For example, if your container exposes ports 80 and 443, using -P will map them to random ports on the host.
 
 docker network create nagsnetwork
+
+Volumes:
+
+* Bind mount  -> Mount flag  vs -v
+* Temp FS
+* Docker Volumes
+
+/var/lib/docker is home directory
+
