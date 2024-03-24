@@ -260,4 +260,17 @@ sudo service ssh restart
 
 usermod -aG docker maha
 
+## Install Java on Ubuntu
+```
+sudo -i
+sudo apt-get update && apt-get -y install openjdk-17-jdk 
+```
+## install unzip 
+```
+sudo apt-get install unzip
+```
 
+## Install Maven onubuntu
+```
+sudo apt-get install maven
+```
