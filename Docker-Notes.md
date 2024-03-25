@@ -215,12 +215,20 @@ docker logs --since "2022-01-01T00:00:00" my_container
 ---------------
 23rd Mar, 2024:
 
-* To communicate to container, they must be in same network
-* by default container1 in network1 can't communicate in c2 in network2.
-* Every continaer will be part of bridge network by default
-* pass the netwokr explicitly if container shuld part of specific network
-* by default 2 networks can't communicate each other
-* Explictly, 2 network's can be connected.
+```
+To communicate to container, they must be in same network
+by default container1 in network1 can't communicate in c2 in network2.
+Every continaer will be part of bridge network by default
+pass the netwokr explicitly if container shuld part of specific network
+by default 2 networks can't communicate each other
+Explictly, 2 network's can be connected.
+```
+
+docker network ls
+
+docker run -d httpd
+
+docker container inspect 7ab55e0c2c4b | grep -i ip
 
 Host port:
 
@@ -245,6 +253,9 @@ Use -P when you want Docker to automatically publish all exposed ports from the 
 > Docker automatically selects a random available port on the host for each exposed port in the container.
 > You don't need to specify any port mappings explicitly when using -P.
 > For example, if your container exposes ports 80 and 443, using -P will map them to random ports on the host.
+
+
+Note: in docker commands, last object either a image or process
 
 docker network create nagsnetwork
 
