@@ -213,6 +213,49 @@ docker logs --since "2022-01-01T00:00:00" my_container
 
 * docker swarm: Command used to manage Docker swarm mode, including initializing a swarm, joining nodes to a swarm, and deploying services.
 ---------------
+
+To build an image from a Dockerfile, you typically use the docker build command. Here's how you can use it along with some commonly used options
+
+Syntax
+```
+docker build [OPTIONS] PATH | URL | -
+```
+
+OPTIONS: This field allows you to specify various options to customize the build process. Some commonly used options include:
+
+* -t, --tag list: Name and optionally a tag in the 'name:tag' format.
+* --build-arg list: Set build-time variables.
+-f, --file string: Name of the Dockerfile (Default is 'PATH/Dockerfile').
+--target string: Set the target build stage to build.
+--network string: Set the networking mode for the RUN instructions during build.
+--no-cache: Do not use cache when building the image.
+--pull: Always attempt to pull a newer version of the image.
+--progress string: Set type of progress output (auto, plain, tty).
+PATH | URL | -: This field specifies the location of the Dockerfile or a URL to a tarball containing a Dockerfile. It can also be a hyphen (-) to read the build context from standard input.
+
+```
+# Build an image from the Dockerfile in the current directory and tag it with 'myimage:latest'
+docker build -t myimage:latest .
+
+# Build an image from a Dockerfile located in a specific directory and tag it with 'myimage:v1.0'
+docker build -t myimage:v1.0 /path/to/DockerfileDirectory
+
+# Build an image from a Dockerfile located at a specific URL
+docker build -t myimage:latest https://example.com/Dockerfile
+
+# Build an image using a specific Dockerfile name and tag it with 'myimage:latest'
+docker build -f Dockerfile.prod -t myimage:latest .
+
+# Build an image with build-time arguments
+docker build --build-arg VERSION=1.0 -t myimage:latest .
+
+# Build an image without using cache
+docker build --no-cache -t myimage:latest .
+
+# Build an image and set the target build stage
+docker build --target=production -t myimage:latest .
+```
+------
 23rd Mar, 2024:
 
 ```
