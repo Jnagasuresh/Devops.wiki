@@ -2,7 +2,7 @@
 1) Contaiers are meant to run a specific task or a process, it is not to run another OS.
    Containers are a processes, container are a application
 2) Containers are Ephirmal, not persistent
-3) Econtainers will have Read only layers except top layer.
+3) Containers will have Read only layers except top layer.
 4) Docker images can be creted from docker container using commit command (in real time it is not suggestable)
    Docker images can be created using docker file (this is ideal case)
 5) Image naming convention
@@ -29,7 +29,9 @@ Note: in reality, most of the above commands will be helping developers to share
 ![docker important commands](https://github.com/Jnagasuresh/Devops/blob/main/docker.png)
 
 ***
+```
 docker image inspect httpd 
+```
 
 filter the atributes like below command
 `docker image inspect httpd -f '{{.Config.ExposedPorts}}`
@@ -40,37 +42,55 @@ filter the atributes like below command
 ***
 
 #### To remove any container
+```
 docker rm <containerid>/<container_name>
 
-`docker rm nagsContainer`
+Example:
+```
+docker rm nagsContainer
+ ```
 
-Container can't be removed if it is running state
+_Note: _Container can't be removed if it is running state
+```
+docker stop nagsContainer
 
-`docker stop nagsContainer`
+docker rm nagsContainer -f
 
-`docker rm nagsContainer -f`
-
--f stands for foreced
+```
+option -f stands for forced
 
 -- To remove multiple container with single command
-`docker rm  containerid1 containerid2...`
+```
+docker rm  containerid1 containerid2...
+```
 
 -- Docker will list the IDs of all containers on the Docker host, whether they are running or not, in a compact format, which can be useful for scripting or other automation tasks.
-`docker ps -aq`
+```
+docker ps -aq
+```
 
 -- below commands remove all the containers with single command.
-`dcoker rm $(docker ps -aq) `
+```
+dcoker rm $(docker ps -aq) 
+```
 
-`dcoker rm $(docker ps -aq) -f`
+```
+dcoker rm $(docker ps -aq) -f
+```
 
 ***
 To get information about an docker objects (container, images, network, volume)
-`docker container inspect <ContainerId>`
+```
+docker container inspect <ContainerId>
 
-`docker image inspect <ImageId>/<ImageName>`
+docker image inspect <ImageId>/<ImageName>
+```
 ***
 
-`docker container logs Containerid/Cid`
+
+```
+docker container logs Containerid/Cid
+```
 
 ***
 
