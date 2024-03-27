@@ -14,11 +14,15 @@
     gcr.io/pid/repo:tag
     acr.io/username/repo:tag
 
-7) `docker commit -> create a image from container`
-   `docker export -> creating a tarfile from container`
-   `docker import -> creating a image from tarfile`
-   `docker save -> creating a tarfile from image`
-   `docker load -> loading a image from tarfile`
+7)
+ ```
+docker commit -> create a image from container
+docker export -> creating a tarfile from container
+docker import -> creating a image from tarfile
+docker save -> creating a tarfile from image
+docker load -> loading a image from tarfile
+
+ ```
 
 Note: in reality, most of the above commands will be helping developers to share containers internally
 
