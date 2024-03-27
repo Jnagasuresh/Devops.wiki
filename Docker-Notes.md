@@ -28,7 +28,7 @@ Note: in reality, most of the above commands will be helping developers to share
 
 ![docker important commands](https://github.com/Jnagasuresh/Devops/blob/main/docker.png)
 
-***
+
 ```
 docker image inspect httpd 
 ```
@@ -39,12 +39,12 @@ filter the atributes like below command
 `docker ps -a`
 #### above command will list all the containers which are running,stopped and exit state
 
-***
+
 
 #### To remove any container
 ```
 docker rm <containerid>/<container_name>
-
+```
 Example:
 ```
 docker rm nagsContainer
@@ -73,7 +73,6 @@ docker ps -aq
 ```
 dcoker rm $(docker ps -aq) 
 ```
-
 ```
 dcoker rm $(docker ps -aq) -f
 ```
