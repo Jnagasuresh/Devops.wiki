@@ -233,26 +233,38 @@ OPTIONS: This field allows you to specify various options to customize the build
 --progress string: Set type of progress output (auto, plain, tty).
 PATH | URL | -: This field specifies the location of the Dockerfile or a URL to a tarball containing a Dockerfile. It can also be a hyphen (-) to read the build context from standard input.
 
-```
-# Build an image from the Dockerfile in the current directory and tag it with 'myimage:latest'
-docker build -t myimage:latest .
 
+# Build an image from the Dockerfile in the current directory and tag it with 'myimage:latest'
+```
+docker build -t myimage:latest .
+```
 # Build an image from a Dockerfile located in a specific directory and tag it with 'myimage:v1.0'
+```
 docker build -t myimage:v1.0 /path/to/DockerfileDirectory
+```
 
 # Build an image from a Dockerfile located at a specific URL
+```
 docker build -t myimage:latest https://example.com/Dockerfile
+```
 
 # Build an image using a specific Dockerfile name and tag it with 'myimage:latest'
+```
 docker build -f Dockerfile.prod -t myimage:latest .
+```
 
 # Build an image with build-time arguments
+```
 docker build --build-arg VERSION=1.0 -t myimage:latest .
+```
 
 # Build an image without using cache
+```
 docker build --no-cache -t myimage:latest .
+```
 
 # Build an image and set the target build stage
+```
 docker build --target=production -t myimage:latest .
 ```
 ------
