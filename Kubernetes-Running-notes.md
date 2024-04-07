@@ -32,6 +32,7 @@ Kubernetes objects can be created in 2 ways </br>
   2) Declarative way (Eg: Yaml file) </br>
 
 ## POD
+
 kubernetes doesn't deploy containers directly. </br>
 POD is smallest object in the kubernetes </br>
 POD can contain multiple multiple containers </br>
