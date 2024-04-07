@@ -1,5 +1,0 @@
-
-```
-kubectl get nodes
-
-```
