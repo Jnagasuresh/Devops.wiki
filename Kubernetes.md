@@ -266,4 +266,38 @@ exit
 run below command
 ```
 kubectl pod create -f pod.yaml
+or 
+kubectl pod apply -f pod.yaml
+
+kubectl get pods -n default
+kubectl get pods -o wide
+kubectl describe pod <podname>
+kubectl describe pod firstpod
+
+kubectl get pods --show-labels
+
+kubectl run thirdpod --image nginx --labels app=frontend,owner=siva,contact=sre
+```
+
+* Node: Create will create only first time, it can't update if we create second time
+        apply will be created the new pod or will be updated for existing pod as well
+
+* To add label to existing pod, use below command
+```
+kubectl label pod secondpod app=cart environment=nonprod
+```
+
+Filter the pods using labels with below command
+```
+kubectl get pods -l contact=sre
+```
+
+To update the label for existing pod use below command
+```
+kubectl label pod pod1 app=car environment=stage --overwrite
+```
+
+To remove the existing lable from pod use below command
+```
+kubectl label pod pod1 environment-
 ```
