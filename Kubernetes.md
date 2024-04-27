@@ -161,6 +161,7 @@ This will ensure that you can interact with the Kubernetes cluster using kubectl
 # Generate New Token (Optional) (`Only on Worker Nodes`)
 ```
 # If you need to generate a new tokem use the below command (Optional Not required , if you have the above token generated)
+# Below command need to run in master node and generated token should execute in worker nodes
 sudo kubeadm token create --print-join-command
 ```
 
@@ -186,3 +187,10 @@ kubectl apply -f https://github.com/weaveworks/weave/releases/download/v2.8.1/we
 kubectl get nodes
 
 ```
+
+***
+
+## Name Space
+* Name space is logically dividing our cluster to deploy resources
+* NS profice a way to keep our objects organized within the cluster
+
