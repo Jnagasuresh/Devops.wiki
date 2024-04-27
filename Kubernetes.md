@@ -193,4 +193,17 @@ kubectl get nodes
 ## Name Space
 * Name space is logically dividing our cluster to deploy resources
 * NS profice a way to keep our objects organized within the cluster
+* NS will be created in entire cluster (Not limited to single node), it will create logical boundary, not a physical boundary
+* NS will be allocated resource quota => { 2 cpu's, 4GB}
+* Default NS is created when cluster created.
+* By degault 2 NS's can talk with out any limitation, but we configure the policies to restring access
+* Kubernetes objects can be scoped either in NS or Cluster scoped
+* NS will be used to organize the kubernetes objects (pod, deployments, services...)
+* NS can be applied RBAC roles
+
+
+```
+kubectl get ns
+kubectl create ns boutique-dev
+```
 
