@@ -301,3 +301,9 @@ To remove the existing lable from pod use below command
 ```
 kubectl label pod pod1 environment-
 ```
+To remove the pod use below command line
+```
+kubectl delete pod pod1
+```
+
+* Note: Pod does not have self healing capisity it's own, to over come this issue, RC (Replication controller) will help.
