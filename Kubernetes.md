@@ -206,4 +206,64 @@ kubectl get nodes
 kubectl get ns
 kubectl create ns boutique-dev
 ```
+***
+## Kubernets Objects
+* Kubernetes objects can be created in 2 ways
+   - Imperative --------kubectl creat ns, kubectl get ns, kubectl get pod
+   - Declarative -------[Yaml]
 
+## POD
+[POD's Documentation](https://kubernetes.io/docs/concepts/workloads/pods/)
+ Pods are the smallest deployable units of computing that you can create and manage in Kubernetes.
+ 
+1.  Pod contains the Container
+1.  Pod can contain one or more containers
+1.  Kubernetes manage the pods but containers
+1.  Pod has IP address, where as container inside POD share the port number ( each container will have different ports, means, no 2 containers will have same port)
+
+```
+kubectl get pods
+kubectl get pods -n boutique-dev
+ ```
+
+kubectl run <podname> --image <imagename>
+```
+kubectl run firstpod --image nginx
+
+kubectl get pods -o wide
+```
+
+Declarative approach:
+4 Top level fields
+1.  apiversion:
+1.  kind:
+1.  metadata:
+1.  spec:
+
+
+
+```
+
+apiVersion: v1
+kind: Pod
+# kind refers to type of object we are trying to crete
+metadata:
+# Metadata is the data about the object we are creating
+  name: firstpod
+spec:
+  # Spec refers to kubernetes object specifiations
+  # Spec differs from one object to other object
+  containers:
+    - name: c1
+      image: nginx
+```
+
+above file is sample file.
+to create below file follow these steps
+vi pod.yaml
+copy past below code
+exit
+run below command
+```
+kubectl pod create -f pod.yaml
+```
