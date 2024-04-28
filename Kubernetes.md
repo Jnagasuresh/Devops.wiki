@@ -306,4 +306,78 @@ To remove the pod use below command line
 kubectl delete pod pod1
 ```
 
+## Replication Controller
+
+* A ReplicationController ensures that a specified number of pod replicas are running at any one time. In other words, a ReplicationController makes sure that a pod or a homogeneous set of pods is always up and available.
+
 * Note: Pod does not have self healing capisity it's own, to over come this issue, RC (Replication controller) will help.
+* POD + Controller = Replication Controller (RC will provide high availability)
+Replication will contains Pod Spec + 
+
+* Below script is sample yaml script for Replication controler which creates 2 pods
+```
+# Replication Controller
+
+apiVersion: v1
+kind: ReplicationController
+metadata:
+  name: my-rc
+spec:
+  replicas: 2
+  template: # rc template
+   # Below script belongs to POD
+    metadata:
+      name: new-pod
+      labels:
+        env: test
+    spec:
+      containers:
+      - image: nginx
+        name: nginx
+```
+
+```
+kubectl apply -f rc.yaml
+```
+```
+kubectl get rc
+
+```
+***
+# Replication Set
+
+Below one is sample for replication set.
+
+```
+  #   kubectl run hydpod --image ngin x -l env=dev,tier=frontend,dc=hyd
+  #   kubectl run mumpod --image nginx -l -l env=dev,tier=frontend,dc=mum
+  #   kubectl run mumpod --image nginx -l  env=dev,tier=frontend,dc=mum
+  #   kubectl run chenaipod --image nginx -l env=dev,tier=frontend,dc=chen
+  #   kubectl run apppod --image nginx -l env=nondev,tier=frontend,dc=mum
+  #   kubectl run hyderabdpod --image nginx -l env=dev,tier=frontend,dc=hyd
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: frontend
+spec:
+  template:
+    metadata:
+      labels:
+        tier: frontend
+        env: dev
+    spec:
+      containers:
+      - image: nginx
+        name: nginx-fe
+  replicas: 3
+  selector:
+    matchExpressions:
+    - {key: tier, operator: In, values: [frontend, rs]}
+    - {key: dc, operator: NotIn, values: [mum, hyd]}
+```
+use below command to to create replication set, let say file name is newrs.yaml
+
+```
+kubectl apply -f newrs.yaml
+
+```
