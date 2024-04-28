@@ -515,3 +515,19 @@ spec:
     
 
 ```
+
+* 3rd way to scale upt the replicas is using below imperative command
+
+```
+kubectl scale deploy rol-deploy --replicas 4
+```
+CKA exam question:
+* using below imperative **set **command, the image can be updated inside the deployment
+```
+kubectl set image deployment/rol-deploy python=devopswithcloudhub/python_webpage:red
+
+```
+
+```
+kubectl create deploy sivanginx --image devopswithcloudhub/python_webpage:greencont --replicas 2
+```
