@@ -442,9 +442,76 @@ Execute below commands
 
 ```
 kubectl apply -f deployment.yaml
+kubectl get deploy
 kubectl get pods
 kubectl get rs
-
+kubectl describe deploy python-app | grep image
+kubectl describe rs <replicaset_name> | grep image
 ```
 
 ![image](https://github.com/Jnagasuresh/Devops/assets/17843319/79cbbcf1-acac-4b99-8df8-ee8ea3c87b40)
+
+* When you update the deployment specs, deployment will create new Replications set internally, it will leads to new pods...automatically old pods will be terminated. inthis case, old rs exists but they are having empty pods
+
+Rolling strategy [here](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/)
+* Strategies:
+* Rolling update strategy: this is default strategy. Here one new pod will be created and immediately one will be terminated in old RS.
+* Recreate strategy: there will be down time in this case
+
+![image](https://github.com/Jnagasuresh/Devops/assets/17843319/b4adb3a9-94d0-4ddc-b620-acc347134a17)
+
+* rolling update yaml
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rol-deploy
+spec:
+  template:
+    metadata:
+      labels:
+        type: rol
+    spec:
+      containers:
+      - image: devopswithcloudhub/python_webpage:bluecont
+        name: rolling
+  replicas: 6
+  selector:
+    matchLabels:
+      type: rol
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+
+```
+![image](https://github.com/Jnagasuresh/Devops/assets/17843319/350d87d5-b8aa-497a-9146-2a9373744a3f)
+
+* Recreate strategy, but it is not recommanded
+mostly it is used in lower environments like dev, qa...
+other wise, we need to keep buffer resources in dev which will impact cost.
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rol-recreate
+spec:
+  template:
+    metadata:
+      labels:
+        type: recreate
+    spec:
+      containers:
+      - image: devopswithcloudhub/python_webpage:greencont
+        name: recreate
+  replicas: 6
+  selector:
+    matchLabels:
+      type: recreate
+  strategy:
+    type: Recreate
+    
+
+```
