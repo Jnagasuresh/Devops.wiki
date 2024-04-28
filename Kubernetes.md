@@ -380,4 +380,71 @@ use below command to to create replication set, let say file name is newrs.yaml
 ```
 kubectl apply -f newrs.yaml
 
+kubectl delete rs python-app
+
+kubectl get rs
 ```
+* if you edit the replicaset with in yaml and configured the Replicaset, POD may not impact immediately
+* Replicaset only bother about replicas, it does not care about other changes maded to the configuration. to overcome this issue, other kubernetes object called "Deployments" would help
+
+ReplicaSet:
+1. A ReplicaSet ensures that a specified number of replicas (copies) of a Pod are running at any given time.
+1. It is the direct successor to the ReplicationController, offering more powerful selectors for pod matching.
+1. It is lower-level compared to Deployment and does not provide support for declarative updates or rollbacks.
+1. It's generally used when you need fine-grained control over the replicas and want to directly manage pod replication.
+Deployment:
+1. A Deployment is a higher-level resource that provides declarative updates to applications.
+1. It manages ReplicaSets under the hood to ensure that the desired number of Pods are running.
+1. It allows you to describe the desired state for your application, such as the number of replicas, container image, and more, in a declarative manner using YAML or JSON.
+1. It supports rolling updates and rollbacks, making it easier to update and manage applications without downtime.
+1. It's the recommended way to manage applications in most cases due to its higher level of abstraction and additional features.
+
+
+***
+
+# Deployment
+
+* by default, ReplicaSet or Replicaiton control can't handle below operations. to over come this defficiancy, Deployment come's into picture
+ 
+1.  Updates
+1.  Rollout
+1.  rollback (undo)
+1.  pause
+
+* technically, deployment will create replication sets internally
+
+Sampl Deployment file is here
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: python-app
+spec:
+  template:
+    metadata:
+      labels:
+        app: python
+    spec:
+      containers:
+      - image: devopswithcloudhub/python_webpage:greencont
+        name: greencont
+  replicas: 2
+  selector:
+    matchLabels:
+      app: python
+```
+commond prompt help:
+vi deployment.yaml
+copy above code, save and come back to terminal
+
+Execute below commands
+
+```
+kubectl apply -f deployment.yaml
+kubectl get pods
+kubectl get rs
+
+```
+
+![image](https://github.com/Jnagasuresh/Devops/assets/17843319/79cbbcf1-acac-4b99-8df8-ee8ea3c87b40)
