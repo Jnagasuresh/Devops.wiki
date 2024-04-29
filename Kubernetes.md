@@ -545,3 +545,25 @@ review below commands in documentation
 * rollout undo
 * Pause
 * Resume
+
+***
+# Service
+* Service is a object in kubernetes, Service is used to resolve the connectivity issues
+* Service is like a entry
+* POD is an process by Service is an entry (Kind of registry)
+* SVC will route the traffic to pods
+* SVC provide routing based on Labels
+* Service:
+           * ClusterIP
+           * NODE Port
+           * Load Balancer
+containerport
+hostport
+nodeport
+
+* When dealing with Service, one should know below information 
+1.          what is Port (Service port)
+1.          What is Target Port (Container port)
+1.          What is Type (Nodeport, clusterport, loadbalancer)
+
+
