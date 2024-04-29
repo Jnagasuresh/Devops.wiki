@@ -531,3 +531,17 @@ kubectl set image deployment/rol-deploy python=devopswithcloudhub/python_webpage
 ```
 kubectl create deploy sivanginx --image devopswithcloudhub/python_webpage:greencont --replicas 2
 ```
+* Rollout command
+![image](https://github.com/Jnagasuresh/Devops/assets/17843319/21c58901-becd-4c25-bad5-dbbb2c510dc3)
+
+```
+kubectl rollout history deployment/rol-deploy
+kubectl rollout undo deployment/rol-deploy --to-revision=2
+
+```
+review below commands in documentation 
+
+* rollout
+* rollout undo
+* Pause
+* Resume
