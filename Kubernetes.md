@@ -568,4 +568,30 @@ nodeport
 
 * Service span across all Nodes
 
+```
+kubectl get svc
+kubectl get ep svc -color #ep stands for endpoint
+```
 
+* Sample service file
+
+```
+apiVersion: v1
+kind: Service
+metadata:
+  name: svc-color
+spec:
+  selector:
+    color: green # Which pod I should route
+  type: NodePort
+  ports:
+  - port: 80 # Service Port
+    protocol: TCP
+    targetPort: 8080 # Target port
+
+```
+
+* Service of type NODEPORT:Nodeport is useful early deployments of kubernetes to test the deployment, But in real time, we never use nodeport type of services.
+* Service of type ClusterIP:Most (99%) of the time cluster IP concept will be used, ClusterIP concept works only inside the cluster
+
+* Loadbalancer servicetype: Exposes the Service externally using an external load balanacer. Kubernetes does not directly offer a load balancing componet; you must provide one, or you can itnegrate your kubernetes cluster witha cloud provider
