@@ -566,4 +566,6 @@ nodeport
 1.          What is Target Port (Container port)
 1.          What is Type (Nodeport, clusterport, loadbalancer)
 
+* Service span across all Nodes
+
 
