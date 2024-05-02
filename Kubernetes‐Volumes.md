@@ -13,4 +13,4 @@ Volumes
 1. Persistent Volume Claim (PVC -- Namespace level)
 1. Esternal storage (May be cloud disk or blobs)
 
-![image](https://github.com/Jnagasuresh/Devops/assets/17843319/46249585-b0b5-4353-b304-15a1750d844a)
+![image](https://github.com/Jnagasuresh/Devops/assets/17843319/c8e90609-b294-49c7-95ae-c4a127a71397)
