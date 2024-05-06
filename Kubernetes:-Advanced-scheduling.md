@@ -13,3 +13,12 @@ when we remove the label of hte node and then if pod is terminated due to some r
 * kubectl label node worker-1 disktype=hdd
 * kubectl get nodes --show-labels | grep -i disktype
 * kubectl label node worker-1 disktype=ssd --overwirte
+
+* Taints and Tolerations:
+
+* Taints are at node level
+* Tolerations are at Pod Level
+
+kubectl taint node worker-1 color=blue:NoSchedule
+kubectl taint node worker-2 color=green:NoSchedule
+
