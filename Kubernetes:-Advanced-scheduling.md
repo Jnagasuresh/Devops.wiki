@@ -16,6 +16,12 @@ when we remove the label of hte node and then if pod is terminated due to some r
 
 * Taints and Tolerations:
 
+
+* kubectl label node worker-1 color=blue
+* kubectl label node worker-2 color=green
+* kubectl describe node worker-1 | grep -i taints*
+* kubectl describe node worker-2 | grep -i taints*
+
 * Taints are at node level
 * Tolerations are at Pod Level
 
