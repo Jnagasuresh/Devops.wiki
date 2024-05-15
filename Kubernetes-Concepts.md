@@ -57,3 +57,11 @@
 * PodPreset: Automatically injects additional configuration into pods at creation time, based on labels and annotations, helping to standardize pod configuration.
 
 * ClusterIssuer and Issuer: Objects used in the context of Kubernetes-native certificate management (e.g., cert-manager), managing the issuance and renewal of TLS certificates.
+
+* Readiness Probe:
+
+* Livenes Probe:
+
+* Taints and tolarences
+
+* Replication Controller/ Replication Sets
