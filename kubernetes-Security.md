@@ -24,8 +24,13 @@ Role, cluster are k8s objects that define a set of permission. These permissions
 * Role: A role defines the permission within a particular namespace
 * Cluster Role: A clusterrole defines cluster-wide permissions and not specific to a particular namespace
 
-Role Binding
-Cluster Role Binding
+* Role Binding
+* Cluster Role Binding
 
 ![image](https://github.com/Jnagasuresh/Devops/assets/17843319/3b9fa7f8-a33e-4340-8f9c-b4d76bad3866)
 
+* Steps to create certificates
+
+1. CSR (Certificate Signing Request)
+2. Validation information
+3. Sign and Send Certificates
