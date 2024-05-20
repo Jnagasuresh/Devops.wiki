@@ -595,3 +595,12 @@ spec:
 * Service of type ClusterIP:Most (99%) of the time cluster IP concept will be used, ClusterIP concept works only inside the cluster
 
 * Loadbalancer servicetype: Exposes the Service externally using an external load balanacer. Kubernetes does not directly offer a load balancing componet; you must provide one, or you can itnegrate your kubernetes cluster witha cloud provider
+
+
+Kubernetes Restart policy:
+ 1) Always:
+    -- we shall use this policy for applications that should always be running
+ 2) OnFailure:
+      the onfailure policy will restart containers only if the container process exits with an error code. then container will be determinded as unhealthy.
+
+ 3) Never:
